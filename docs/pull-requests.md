@@ -40,8 +40,8 @@ If a tool or a bot writes a block in the body, change only your own lines. Never
 - One change per pull request. If a reviewer, human or bot, cannot read all of it, split it.
 - When one depends on another, make a **stack**: the base of each one is the branch of the one before. Write the
   order at the top of each body.
-- A stack is merged from the bottom up, never in another order. Before a branch is deleted, point the next pull
-  request at `main`.
+- A stack is merged from the bottom up, never in another order. Before each merge, check that the page says
+  "into `main`": a pull request merged into the branch below it shows "Merged", and its code never reaches `main`.
 - A fix goes in the lowest pull request that needs it, then down the stack in one pass. Do not push the commits of
   one open pull request to the branch of another: GitHub can mark it as merged.
 
@@ -121,8 +121,9 @@ All of these, at the moment of the merge:
 - [ ] the proof is linked;
 - [ ] it is not critical, or a maintainer merges it;
 - [ ] its merge order allows it.
+- [ ] its base is `main`.
 
-Squash, one pull request at a time in a repository. A red `main` comes before any new work.
+Squash, one pull request at a time in a repository. Then check that the commit is on `main` before you close the ticket. A red `main` comes before any new work.
 
 ## Migrations
 
